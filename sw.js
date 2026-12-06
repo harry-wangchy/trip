@@ -1,4 +1,4 @@
-const CACHE_NAME = "xingjian-cache-v5";
+const CACHE_NAME = "xingjian-cache-v6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
