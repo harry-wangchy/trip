@@ -79,6 +79,34 @@ dialog.wide{width:min(580px,calc(100% - 24px))}.chat-log{background:var(--pale);
 .install-box h4{margin:0 0 6px;font-size:14px;color:var(--green)}
 @media(max-width:650px){.tools{gap:2px}.tools button{font-size:12px;padding:4px 6px}}
 @media print{.sync-card{display:none!important}}
+
+nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+.navitem{white-space:nowrap;flex:none}
+.weather-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 10px;padding:7px 11px;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.weather-strip strong{color:var(--ink);font-weight:600}
+.weather-strip .sun-times{color:var(--amber);font-variant-numeric:tabular-nums}
+.nav-chip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--green);background:var(--surface);text-decoration:none;vertical-align:middle;white-space:nowrap}
+.nav-chip:hover{background:var(--green);color:var(--white);border-color:var(--green)}
+.map-shell{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);margin:12px 0 18px}
+#route-map{width:100%;height:420px;background:#eef3ee}
+.map-stop-list{display:grid;gap:10px;margin-top:14px}
+.map-stop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.map-stop-idx{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--white);font-size:12px;font-weight:700;flex:none;margin-top:2px}
+.map-stop-body{flex:1;min-width:0}
+.map-stop-body strong{display:block;font-size:15px}
+.map-stop-body p{font-size:13px;color:var(--muted);margin-top:2px}
+.map-stop-acts{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.vault-grid{display:grid;gap:12px;margin:12px 0 24px}
+.vault-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:13px 15px}
+.vault-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vault-tag{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--pale);color:var(--green);font-size:12px;font-weight:600;margin-right:8px}
+.vault-code{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:5px;background:var(--paper);border:1px dashed var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.vault-meta{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.55}
+.dial-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:5px;background:var(--green);color:var(--white);text-decoration:none;font-size:13px;font-weight:600}
+.dial-btn:hover{filter:brightness(1.1);color:var(--white)}
+@media(max-width:650px){#route-map{height:320px}.map-stop{flex-direction:column}}
+@media print{.nav-chip,.map-shell{display:none!important}}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites"><symbol id="i-Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
 <symbol id="i-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
@@ -106,6 +134,10 @@ dialog.wide{width:min(580px,calc(100% - 24px))}.chat-log{background:var(--pale);
 <symbol id="i-Upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
 <symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
 <symbol id="i-Printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+<symbol id="i-Compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+<symbol id="i-Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-Phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-Ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
 <symbol id="i-Cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
 <symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
 <symbol id="i-Smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
@@ -365,6 +397,8 @@ function buildShareObject(t){
    v:1,base:first.id,label:t.label,budget:t.budget,travelers:t.travelers,rooms:t.rooms,
    activities:t.activities,costs:t.costs,packing:t.packing,
    selectedStays:t.selectedStays||{},
+   bookings:t.bookings||[],
+   contacts:t.contacts||[],
    daysMeta:(t.days||[]).map(d=>({title:d.title,sleep:d.sleep,hotel:d.hotel,transport:d.transport}))
   };
  }
@@ -381,6 +415,8 @@ function hydrateShareObject(obj){
   if(Array.isArray(obj.costs))merged.costs=obj.costs;
   if(Array.isArray(obj.packing))merged.packing=obj.packing;
   if(obj.selectedStays&&typeof obj.selectedStays==="object")merged.selectedStays=obj.selectedStays;
+  if(Array.isArray(obj.bookings))merged.bookings=obj.bookings;
+  if(Array.isArray(obj.contacts))merged.contacts=obj.contacts;
   if(Array.isArray(obj.daysMeta)&&Array.isArray(merged.days)){
    obj.daysMeta.forEach((m,i)=>{if(merged.days[i]&&m)Object.assign(merged.days[i],m);});
   }
@@ -649,7 +685,238 @@ async function checkIncomingRoom(){
   }
  );
 }
-const tabs={route:["Route","每日行程"],cost:["Wallet","费用预算"],pack:["Backpack","行前清单"]};
+const tabs={route:["Route","每日行程"],map:["Compass","地图导航"],cost:["Wallet","费用预算"],pack:["Backpack","行前清单"],vault:["Ticket","凭证与联系"]};
+
+const PLACE_COORDS={
+ "景洪市区":{lat:22.008,lon:100.797,city:"西双版纳",days:"D1–D3, D6",summary:"曼听御花园、告庄星光夜市、基诺山雨林、澜沧江滨江步道"},
+ "勐腊县城":{lat:21.460,lon:101.565,city:"西双版纳",days:"D4–D5",summary:"中科院热带植物园（勐仑）、勐远仙境、望天树景区"},
+ "景迈山芒洪":{lat:22.192,lon:100.011,city:"普洱",days:"D7",summary:"翁基古寨、芒洪古寨八角塔与晨景云海、糯干古寨"},
+ "普洱思茅城区":{lat:22.785,lon:100.977,city:"普洱",days:"D8–D9",summary:"太阳河森林公园、小凹子咖啡庄园、思茅老街"},
+ "元阳多依树":{lat:23.103,lon:102.775,city:"红河",days:"D10",summary:"多依树梯田日出、阿者科村寨／爱春蓝色梯田"},
+ "建水古城边":{lat:23.624,lon:102.826,city:"红河",days:"D11–D12",summary:"西门大板井、建水古城小火车、双龙桥十七孔桥、团山、小桂湖"},
+ "昆明翠湖或五一路":{lat:25.048,lon:102.705,city:"昆明",days:"D13–D15",summary:"海埂大坝滇池看鸥、云南省博物馆、官渡古镇、讲武堂与翠湖"}
+};
+function placeGeo(sleep){
+ if(!sleep)return null;
+ if(PLACE_COORDS[sleep])return PLACE_COORDS[sleep];
+ for(const [k,v] of Object.entries(PLACE_COORDS)){
+  if(sleep.includes(k.slice(0,2)))return v;
+ }
+ if(sleep.includes("昆明")||sleep.includes("结束"))return PLACE_COORDS["昆明翠湖或五一路"];
+ return null;
+}
+function amapUrl(keyword,city=""){
+ const q=city&&!keyword.includes(city)?`${city} ${keyword}`:keyword;
+ return `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&callnative=1`;
+}
+function appleMapUrl(keyword,geo){
+ const p=new URLSearchParams({q:keyword});
+ if(geo)p.set("ll",`${geo.lat},${geo.lon}`);
+ return `https://maps.apple.com/?${p.toString()}`;
+}
+// Pure-JS NOAA solar sunrise/sunset calculation (Asia/Shanghai UTC+8), 100% offline accurate for any date
+function calcSunTimes(dateStr,lat,lon){
+ const d=idDate(dateStr);
+ const start=new Date(Date.UTC(d.getUTCFullYear(),0,0));
+ const N=Math.floor((d-start)/86400000);
+ const rad=Math.PI/180,deg=180/Math.PI;
+ const calc=isRise=>{
+  const lngHour=lon/15;
+  const t=N+((isRise?6:18)-lngHour)/24;
+  const M=(0.9856*t)-3.289;
+  let L=M+(1.916*Math.sin(M*rad))+(0.020*Math.sin(2*M*rad))+282.634;
+  L=(L%360+360)%360;
+  let RA=deg*Math.atan(0.91764*Math.tan(L*rad));
+  RA=(RA%360+360)%360;
+  RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);
+  RA/=15;
+  const sinDec=0.39782*Math.sin(L*rad);
+  const cosDec=Math.cos(Math.asin(sinDec));
+  const cosH=(Math.cos(90.833*rad)-(sinDec*Math.sin(lat*rad)))/(cosDec*Math.cos(lat*rad));
+  if(cosH>1||cosH<-1)return "--:--";
+  const H=(isRise?360-deg*Math.acos(cosH):deg*Math.acos(cosH))/15;
+  const T=H+RA-(0.06571*t)-6.622;
+  let UT=(T-lngHour)%24;if(UT<0)UT+=24;
+  const local=(UT+8)%24;
+  const hh=Math.floor(local),mm=Math.round((local-hh)*60);
+  const fh=(hh+(mm===60?1:0))%24,fm=mm===60?0:mm;
+  return `${String(fh).padStart(2,"0")}:${String(fm).padStart(2,"0")}`;
+ };
+ return {sunrise:calc(true),sunset:calc(false)};
+}
+const WEATHER_CACHE_KEY="xingjian-weather-v1";
+const WMO_TEXT={0:"晴",1:"大部晴朗",2:"多云",3:"阴",45:"有雾",48:"霜雾",51:"小毛雨",53:"毛毛雨",55:"浓毛雨",61:"小雨",63:"中雨",65:"大雨",80:"阵雨",81:"中阵雨",82:"强阵雨",95:"雷阵雨"};
+let weatherStore={};
+try{weatherStore=JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY))||{};}catch{}
+async function ensureWeatherLoaded(){
+ const now=Date.now();
+ const entries=Object.entries(PLACE_COORDS);
+ const stale=entries.filter(([k])=>!weatherStore[k]||now-(weatherStore[k].ts||0)>10800000);
+ if(!stale.length)return;
+ try{
+  await Promise.all(stale.map(async([key,geo])=>{
+   const url=`https://api.open-meteo.com/v1/forecast?latitude=${geo.lat}&longitude=${geo.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16`;
+   const res=await fetch(url);
+   if(!res.ok)return;
+   const j=await res.json();
+   const byDate={};
+   (j.daily?.time||[]).forEach((dt,i)=>{
+    byDate[dt]={
+     code:j.daily.weather_code?.[i],
+     max:Math.round(j.daily.temperature_2m_max?.[i]),
+     min:Math.round(j.daily.temperature_2m_min?.[i]),
+     rain:j.daily.precipitation_probability_max?.[i]
+    };
+   });
+   const firstDt=j.daily?.time?.[0];
+   weatherStore[key]={ts:now,byDate,latest:firstDt?{date:firstDt,...byDate[firstDt]}:null};
+  }));
+  try{localStorage.setItem(WEATHER_CACHE_KEY,JSON.stringify(weatherStore));}catch{}
+  if(currentTab()==="route")render();
+ }catch{}
+}
+function weatherStripHtml(sleep,dateStr){
+ const geo=placeGeo(sleep);
+ if(!geo)return "";
+ const sun=calcSunTimes(dateStr,geo.lat,geo.lon);
+ let wHtml=`<span>天气加载中…</span>`;
+ const cache=weatherStore[sleep]||Object.entries(weatherStore).find(([k])=>sleep&&sleep.includes(k.slice(0,2)))?.[1];
+ if(cache){
+  const exact=cache.byDate?.[dateStr];
+  const item=exact||cache.latest;
+  if(item&&Number.isFinite(item.min)){
+   const desc=WMO_TEXT[item.code]||"多云";
+   const rain=Number.isFinite(item.rain)&&item.rain>=20?` · 降雨 ${item.rain}%`:"";
+   wHtml=exact
+    ?`<strong>${esc(geo.city)} ${desc} ${item.min}°–${item.max}°C</strong>${rain}`
+    :`<span>${esc(geo.city)}近期参考：<strong>${desc} ${item.min}°–${item.max}°C</strong>${rain}</span>`;
+  }
+ }
+ return `<div class="weather-strip">${ico("Sun")}${wHtml}<span class="sun-times">日出 ${sun.sunrise} ｜ 日落 ${sun.sunset}</span></div>`;
+}
+let leafletLoaded=false;
+let mapInstance=null;
+function loadLeaflet(){
+ if(window.L)return Promise.resolve(window.L);
+ if(leafletLoaded)return new Promise(r=>setTimeout(()=>r(window.L),500));
+ leafletLoaded=true;
+ return new Promise((resolve,reject)=>{
+  const link=document.createElement("link");
+  link.rel="stylesheet";link.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+  document.head.appendChild(link);
+  const sc=document.createElement("script");
+  sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  sc.onload=()=>resolve(window.L);
+  sc.onerror=reject;
+  document.head.appendChild(sc);
+ });
+}
+function mapRouteStops(){
+ const seen=new Set();
+ const stops=[];
+ (trip.days||[]).forEach((d,i)=>{
+  const geo=placeGeo(d.sleep);
+  if(!geo)return;
+  const key=Object.keys(PLACE_COORDS).find(k=>PLACE_COORDS[k]===geo)||d.sleep;
+  if(seen.has(key))return;
+  seen.add(key);
+  stops.push({key,name:d.sleep,geo,firstDay:i+1,title:d.title});
+ });
+ return stops;
+}
+function routeMapPanel(){
+ const stops=mapRouteStops();
+ const listHtml=stops.map((s,idx)=>`<div class="map-stop"><span class="map-stop-idx">${idx+1}</span><div class="map-stop-body"><strong>${esc(s.name)} <small>（${esc(s.geo.days||("D"+s.firstDay))}）</small></strong><p>${esc(s.geo.summary||s.title)}</p></div><div class="map-stop-acts"><a class="btn" href="${esc(amapUrl(s.name,s.geo.city))}" target="_blank" rel="noreferrer">高德导航 ↗</a><a class="btn" href="${esc(appleMapUrl(s.name,s.geo))}" target="_blank" rel="noreferrer">Apple 地图 ↗</a></div></div>`).join("");
+ return `<div class="head"><h2>地图动线与一键导航</h2><span class="sub">共 ${stops.length} 个主要落脚片区</span></div><p class="trip-note">按时间顺序串联滇南 15 天路线；点击地图标点或下方卡片可直接唤起高德 / Apple 地图导航。</p><div class="map-shell"><div id="route-map"><p class="empty" style="padding:24px;text-align:center">地图加载中…（如处于山区离线状态，仍可使用下方落脚点列表）</p></div></div><div class="map-stop-list">${listHtml}</div>`;
+}
+async function initRouteMap(){
+ const el=$("#route-map");
+ if(!el)return;
+ const stops=mapRouteStops();
+ if(!stops.length)return;
+ try{
+  const L=await loadLeaflet();
+  if(!L||!$("#route-map"))return;
+  if(mapInstance){mapInstance.remove();mapInstance=null;}
+  el.innerHTML="";
+  mapInstance=L.map(el,{scrollWheelZoom:false});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+   attribution:"&copy; OpenStreetMap",
+   maxZoom:18
+  }).addTo(mapInstance);
+  const latlngs=stops.map(s=>[s.geo.lat,s.geo.lon]);
+  L.polyline(latlngs,{color:"#20564a",weight:3,opacity:0.85,dashArray:"6 6"}).addTo(mapInstance);
+  stops.forEach((s,idx)=>{
+   const icon=L.divIcon({
+    className:"",
+    html:`<div style="width:26px;height:26px;border-radius:50%;background:#20564a;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);display:grid;place-items:center;font:700 12px sans-serif">${idx+1}</div>`,
+    iconSize:[26,26],iconAnchor:[13,13]
+   });
+   L.marker([s.geo.lat,s.geo.lon],{icon}).addTo(mapInstance).bindPopup(
+    `<strong>${idx+1}. ${esc(s.name)}</strong><br><small>${esc(s.geo.days||"")}</small><br>${esc(s.geo.summary||"")}<br><a href="${esc(amapUrl(s.name,s.geo.city))}" target="_blank" rel="noreferrer">打开高德导航 ↗</a>`
+   );
+  });
+  mapInstance.fitBounds(latlngs,{padding:[28,28]});
+ }catch{
+  el.innerHTML='<p class="empty" style="padding:24px;text-align:center">当前离线或地图瓦片暂不可用，请直接使用下方各站「高德导航」按钮。</p>';
+ }
+}
+function ensureVault(){
+ if(!Array.isArray(trip.bookings))trip.bookings=[];
+ if(!Array.isArray(trip.contacts))trip.contacts=[];
+}
+function vaultPanel(){
+ ensureVault();
+ const contactCards=trip.contacts.length
+  ?trip.contacts.map(c=>`<div class="vault-card"><div class="vault-head"><div><span class="vault-tag">${esc(c.role||"联系人")}</span><strong>${esc(c.name)}</strong></div><div class="row">${c.phone?`<a class="dial-btn" href="tel:${esc(c.phone.replace(/[^\d+]/g,""))}">${ico("Phone")}拨打</a>`:""}${action("contact","编辑联系人","Pencil",c.id,"icon")}</div></div>${c.phone?`<div class="vault-meta">电话：${esc(c.phone)}</div>`:""}${c.note?`<div class="vault-meta">${esc(c.note)}</div>`:""}</div>`).join("")
+  :'<p class="empty">还没有添加包车司机、民宿房东或向导电话。点击右上角「添加联系人」录入，旅途中可一键拨号并同步给队友。</p>';
+ const bookingCards=trip.bookings.length
+  ?trip.bookings.map(b=>`<div class="vault-card"><div class="vault-head"><div><span class="vault-tag">${esc(b.kind||"订单")}</span><strong>${esc(b.title)}</strong></div>${action("booking","编辑凭证","Pencil",b.id,"icon")}</div>${b.code?`<div class="vault-code"><span>单号：${esc(b.code)}</span><button type="button" class="btn" style="min-height:26px;padding:2px 8px;font-size:12px" data-act="copy-code" data-id="${esc(b.code)}">复制</button></div>`:""}${b.time?`<div class="vault-meta">时间：${esc(b.time)}</div>`:""}${b.note?`<div class="vault-meta">${esc(b.note)}</div>`:""}</div>`).join("")
+  :'<p class="empty">还没有录入航班号、12306 动车次或酒店确认号。点击「添加凭证」集中保存，全团 4 人随时可查。</p>';
+ return `<div class="head"><h2>订单凭证与联系人</h2><div class="row">${action("contact","添加联系人","Phone")}${action("booking","添加凭证","Plus","","primary")}</div></div>
+ <p class="trip-note">集中存放航班/动车订单号、酒店确认码与包车司机电话（支持一键拨号），开启云端同步后 4 位同行人共享。</p>
+ <h3 class="place-title">常用联系人（司机 / 民宿 / 向导）</h3><div class="vault-grid">${contactCards}</div>
+ <h3 class="place-title">交通与住宿凭证</h3><div class="vault-grid">${bookingCards}</div>`;
+}
+function editContact(id){
+ ensureVault();
+ const found=trip.contacts.find(c=>c.id===id);const fresh=!found;
+ const item=found||{id:uid(),role:"包车司机",name:"",phone:"",note:""};
+ modal(
+  (fresh?"添加":"编辑")+"联系人",
+  `<label>身份角色<select name="role">${["包车司机","民宿/酒店","徒步向导","接机/接驳","其他"].map(r=>`<option ${item.role===r?"selected":""}>${r}</option>`).join("")}</select></label>
+   ${field("name","姓名 / 店名",item.name,"text",'maxlength="40" placeholder="如：王师傅（勐腊包车）"')}
+   ${field("phone","手机号",item.phone,"tel",'maxlength="24" placeholder="138xxxxxxxx"')}
+   <label>备注<textarea name="note" rows="2" maxlength="200" placeholder="车牌号、接人地点或约定时间">${esc(item.note||"")}</textarea></label>
+   ${controls(!fresh)}`,
+  v=>{
+   const next={id:item.id,role:v.role,name:v.name.trim(),phone:v.phone.trim(),note:String(v.note||"").trim()};
+   if(!next.name)throw Error("请输入姓名或店名");
+   if(fresh)trip.contacts.push(next);else trip.contacts[trip.contacts.indexOf(found)]=next;
+  },
+  ()=>trip.contacts.splice(trip.contacts.indexOf(found),1)
+ );
+}
+function editBooking(id){
+ ensureVault();
+ const found=trip.bookings.find(b=>b.id===id);const fresh=!found;
+ const item=found||{id:uid(),kind:"航班",title:"",code:"",time:"",note:""};
+ modal(
+  (fresh?"添加":"编辑")+"订单凭证",
+  `<label>凭证类型<select name="kind">${["航班","动车/火车","酒店","包车","门票/体验","其他"].map(k=>`<option ${item.kind===k?"selected":""}>${k}</option>`).join("")}</select></label>
+   ${field("title","标题",item.title,"text",'maxlength="60" placeholder="如：去程 广州白云→西双版纳 CZxxxx"')}
+   ${field("code","订单号 / 确认码 / 车次",item.code,"text",'maxlength="60" placeholder="选填，支持一键复制"').replace(" required "," ")}
+   ${field("time","日期与时间",item.time,"text",'maxlength="50" placeholder="如：1月20日 09:15 起飞 T2"').replace(" required "," ")}
+   <label>备注说明<textarea name="note" rows="2" maxlength="240" placeholder="航站楼、退改规则、行李额或集合点">${esc(item.note||"")}</textarea></label>
+   ${controls(!fresh)}`,
+  v=>{
+   const next={id:item.id,kind:v.kind,title:v.title.trim(),code:String(v.code||"").trim(),time:String(v.time||"").trim(),note:String(v.note||"").trim()};
+   if(!next.title)throw Error("请输入凭证标题");
+   if(fresh)trip.bookings.push(next);else trip.bookings[trip.bookings.indexOf(found)]=next;
+  },
+  ()=>trip.bookings.splice(trip.bookings.indexOf(found),1)
+ );
+}
 function currentTab(){const key=location.hash.slice(1);return (tabs[key] || (trip.openLodging && key==="stays"))?key:"route"}
 function go(tab){if(currentTab()===tab)render();else location.hash=tab}
 let toastTimer;
@@ -701,7 +968,7 @@ function diningOptions(day) {
      <summary><span>${esc(name)}</span><small>${esc(kind)}</small></summary>
      <dl><dt>推荐菜品</dt><dd>${esc(dish)}</dd>
      <dt>门店地址</dt><dd>${esc(address)}</dd></dl>
-     <a href="${esc(url)}" target="_blank" rel="noreferrer">查看门店资料 ↗</a>
+     <a href="${esc(url)}" target="_blank" rel="noreferrer">查看门店资料 ↗</a> <a class="nav-chip" href="${esc(amapUrl(name,address||""))}" target="_blank" rel="noreferrer">高德导航 ↗</a>
    </details>`;
  }).join("");
  return `<details class="options dining"><summary>当天吃什么（${day.foods.length} 个选择）</summary>
@@ -750,7 +1017,7 @@ function timeline(){
  const weekday="日一二三四五六"[idDate(date).getUTCDay()];
  out+=`<section class="day" id="day-${i}"><div class="day-title"><b class="day-num">${String(i+1).padStart(2,"0")}</b><h3>${dateLabel(date)}</h3><span class="sub">星期${weekday}</span></div>`;
  const summary=trip.days?.[i];
- if(summary){const chosen=trip.selectedStays?.[summary.sleep];const stayTxt=chosen?`<span class="stay-chosen">已选：${esc(chosen.name)}（${cash(chosen.rate)}/间/晚）</span>`:esc(summary.hotel);out+='<h3 class="place-title">'+esc(summary.title)+'</h3><p class="stay">'+ico("BedDouble")+' '+esc(summary.sleep)+'　'+stayTxt+'</p>';}
+ if(summary){const chosen=trip.selectedStays?.[summary.sleep];const stayTxt=chosen?`<span class="stay-chosen">已选：${esc(chosen.name)}（${cash(chosen.rate)}/间/晚）</span>`:esc(summary.hotel);out+='<h3 class="place-title">'+esc(summary.title)+'</h3>'+weatherStripHtml(summary.sleep,date)+'<p class="stay">'+ico("BedDouble")+' '+esc(summary.sleep)+'　'+stayTxt+'</p>';}
  if(summary?.checked)out+='<p class="marked">已勾选　'+summary.checked.map(esc).join('　／　')+'</p>';
  const ongoing=events.filter(a=>a.start.slice(0,10)<date&&a.end>date+"T00:00");
  for(const a of ongoing)out+=`<p class="dim">接续前一日：${esc(a.name)}${a.end.slice(0,10)===date?"，"+a.end.slice(11)+" 结束":""}</p>`;
@@ -758,7 +1025,7 @@ function timeline(){
  const overnight=a.end.slice(0,10)!==date;
  const actUrlHtml=a.url?`<a class="act-link" href="${esc(a.url)}" target="_blank" rel="noreferrer">地点资料 ↗</a>`:"";
  const actStopHtml=a.stop?`<section class="optional-stop act-stop"><h4><span>顺路备选</span>${esc(a.stop.title)}</h4><p>${esc(a.stop.note)}</p>${a.stop.url?`<a href="${esc(a.stop.url)}" target="_blank" rel="noreferrer">${esc(a.stop.linkLabel||"顺路资料")} ↗</a>`:""}</section>`:"";
- out+=`<div class="activity"><span class="time">${a.start.slice(11)}</span><span class="rail"></span><div><strong>${esc(a.name)}</strong>${a.detail?`<p class="activity-detail">${esc(a.detail)}</p>`:""}${actUrlHtml}${actStopHtml}<small>${overnight?dateLabel(a.end.slice(0,10))+" ":""}${a.end.slice(11)} 结束</small></div>${action("activity","编辑活动","Pencil",a.id,"icon")}</div>`;
+ out+=`<div class="activity"><span class="time">${a.start.slice(11)}</span><span class="rail"></span><div><strong>${esc(a.name)}<a class="nav-chip" href="${esc(amapUrl(a.name,placeGeo(summary?.sleep)?.city||""))}" target="_blank" rel="noreferrer">导航 ↗</a></strong>${a.detail?`<p class="activity-detail">${esc(a.detail)}</p>`:""}${actUrlHtml}${actStopHtml}<small>${overnight?dateLabel(a.end.slice(0,10))+" ":""}${a.end.slice(11)} 结束</small></div>${action("activity","编辑活动","Pencil",a.id,"icon")}</div>`;
  const alts=a.alternatives ?? (a.alternative ? [a.alternative] : []);
  alts.forEach(({title,note,url,stop},altIdx)=>{
    const stopInfo=stop ? `<section class="optional-stop"><h4><span>顺路备选</span>${esc(stop.title)}</h4><p>${esc(stop.note)}</p>${stop.url?`<a href="${esc(stop.url)}" target="_blank" rel="noreferrer">${esc(stop.linkLabel||"顺路资料")} ↗</a>`:""}</section>` : "";
@@ -793,11 +1060,11 @@ function render(){
  $("#cover").classList.toggle("other",trip.id!==first.id);
  $("#meta").innerHTML=`<span>${ico("CalendarDays")}${trip.start_date.replaceAll("-",".")} 至 ${trip.end_date.slice(5).replace("-",".")}</span><span>${ico("Clock")}${days} 天 ${days-1} 晚</span><span>${ico("Users")}${trip.travelers} 人</span>`;
  $("#nav").innerHTML=Object.entries(trip.openLodging ? {...tabs,stays:["BedDouble","住宿对比"]}:tabs).map(([key,[icon,name]])=>`<button class="navitem" data-act="tab" data-id="${key}" ${key===tab?'aria-current="page"':""}>${ico(icon)}${name}</button>`).join("");
- $("#panel").innerHTML=tab==="stays"?lodgingIndex():tab==="route"?timeline():tab==="cost"?ledger():packing();
+ $("#panel").innerHTML=tab==="stays"?lodgingIndex():tab==="route"?timeline():tab==="map"?routeMapPanel():tab==="vault"?vaultPanel():tab==="cost"?ledger():packing();
  const sources=trip.sources||{};
  const links=[["train","TrainFront","去程车次与票价"],["flight","Plane","返程航班与票价"],["hotel","BedDouble","住宿与房态"]].filter(([k])=>sources[k]).map(([k,icon,label])=>`<a href="${esc(sources[k])}" target="_blank" rel="noreferrer"><span>${ico(icon)}${label}</span>${ico("ArrowUpRight")}</a>`).join("");
  $("#aside").innerHTML=`<section class="budget"><div class="budgethead"><h3>预算概览</h3>${action("budget","调整总预算","SlidersHorizontal","","icon")}</div><div class="money"><small>¥</small>${fmt(total())}</div><div class="sub">${(()=>{const {totalPlaces,pickedPlaces}=lodgingStatus();return !trip.openLodging||pickedPlaces>=totalPlaces?"预计支出":`已列费用（已选 ${pickedPlaces}/${totalPlaces} 处房费）`;})()} / 全团预算 ${cash(trip.budget)}</div><div class="bar ${left<0?"over":""}"><span style="width:${Math.min(100,total()/Math.max(.01,trip.budget)*100)}%"></span></div><div class="line sub"><strong class="${left<0?"over":""}">${balance()}</strong><span>人均 ${cash(total()/trip.travelers)}</span></div>${tab==="cost"?action("budget","调整预算","SlidersHorizontal"):action("tab","查看费用明细","List","cost")}</section>${syncAsideCard()}<div class="aside-tools">${action("share-link","生成快照链接","Share2")}${action("export","导出与备份","Download")}</div>${resourceList()}${links?`<section class="resource"><h3>交通与住宿</h3>${links}<p class="sub">价格参考于 2026 年 12 月 4 日。航班和房态待确认。</p></section>`:""}${persistProblem?'<p class="error">浏览器存储不可用。当前修改仅在本页有效。</p>':""}`;
- if(tab==="route"){applyRouteSearch();setupDayScrollSpy();}
+ if(tab==="route"){applyRouteSearch();setupDayScrollSpy();ensureWeatherLoaded();}else if(tab==="map"){initRouteMap();}
 }
 const dlg=$("#dialog"),form=$("#form");
 let onSave=null,onDelete=null;
@@ -1380,6 +1647,12 @@ document.addEventListener("click",e=>{
  else if(act==="imp-json"){$("#import-json-input").value="";$("#import-json-input").click();}
  else if(act==="share-link")copyShareLink();
  else if(act==="sync")openSyncModal();
+ else if(act==="contact")editContact(id);
+ else if(act==="booking")editBooking(id);
+ else if(act==="copy-code"){
+  try{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id);}catch{}
+  notify(`已复制单号：${id}`);
+ }
  else if(act==="sync-pull"){pullFromCloud({forceApply:true});if(dlg.open)dlg.close();}
  else if(act==="sync-push-now"){pushToCloud({mode:"push"});if(dlg.open)dlg.close();}
  else if(act==="sync-force-push"){dlg.close();pushToCloud({mode:"force"});}
