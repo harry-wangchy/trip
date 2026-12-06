@@ -62,6 +62,23 @@ dialog.wide{width:min(580px,calc(100% - 24px))}.chat-log{background:var(--pale);
 .trip-item-row .icon.del-trip{color:var(--red);flex:none}
 .offline-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green);margin-left:8px}
 @media print{.sticky-bar,.offline-tag{display:none!important}}
+
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block;flex:none}
+.sync-dot.on{background:#2e8b57}
+.sync-dot.busy{background:var(--amber)}
+.sync-dot.err{background:var(--red)}
+.sync-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:12px;font-size:13px}
+.sync-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;color:var(--ink)}
+.sync-card-head span{display:inline-flex;align-items:center;gap:6px}
+.sync-card-meta{color:var(--muted);font-size:12px;margin:4px 0 10px;line-height:1.5}
+.sync-card-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sync-card-btns .btn{min-height:34px;padding:4px 8px;font-size:12px;width:100%}
+.sync-info-box{background:var(--pale);border-radius:6px;padding:12px;font-size:13px;line-height:1.65;margin-bottom:12px}
+.sync-info-box strong{color:var(--green)}
+.install-box{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.install-box h4{margin:0 0 6px;font-size:14px;color:var(--green)}
+@media(max-width:650px){.tools{gap:2px}.tools button{font-size:12px;padding:4px 6px}}
+@media print{.sync-card{display:none!important}}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites"><symbol id="i-Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
 <symbol id="i-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
@@ -89,6 +106,9 @@ dialog.wide{width:min(580px,calc(100% - 24px))}.chat-log{background:var(--pale);
 <symbol id="i-Upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
 <symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
 <symbol id="i-Printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+<symbol id="i-Cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+<symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-Smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
 <symbol id="i-Share2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
 <symbol id="i-Trash2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
 <symbol id="i-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
@@ -138,7 +158,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --></svg>
-<header><div class="top wrap"><a href="#route" class="brand"><span class="mark" data-icon="Map"></span>行笺</a><span class="brand-note">旅行计划</span><div class="tools"><button data-act="settings"><i data-icon="SlidersHorizontal"></i>模型设置</button><button data-act="trips"><i data-icon="FolderOpen"></i>我的行程</button><button class="primary" data-act="assistant"><i data-icon="Sparkles"></i>行程助手</button></div></div></header>
+<header><div class="top wrap"><a href="#route" class="brand"><span class="mark" data-icon="Map"></span>行笺</a><span class="brand-note">旅行计划</span><div class="tools"><button data-act="sync" id="btn-sync"><i data-icon="Cloud"></i><span id="sync-label">云端同步</span><span class="sync-dot" id="sync-dot"></span></button><button data-act="settings"><i data-icon="SlidersHorizontal"></i>模型设置</button><button data-act="trips"><i data-icon="FolderOpen"></i>我的行程</button><button class="primary" data-act="assistant"><i data-icon="Sparkles"></i>行程助手</button></div></div></header>
 <main class="wrap">
 <section class="cover" id="cover"><img src="./cover.jpg" fetchpriority="high" decoding="async" alt="日出时元阳多依树的灌水梯田"><div class="cover-copy"><div class="cover-route" id="cities">广州 → 西双版纳 → 元阳梯田 → 建水 → 昆明</div><h1 id="title">滇南十五日</h1><div class="meta" id="meta">2027 年 1 月 20 日至 2 月 3 日，4 位旅客</div></div><span class="location"><i data-icon="MapPin"></i>元阳，多依树</span></section>
 <nav aria-label="行程栏目" id="nav"></nav>
@@ -414,12 +434,227 @@ async function checkIncomingShare(){
   notify("解析分享链接失败："+(err.message||"链接可能不完整"));
  }
 }
+
+const syncKey="xingjian-sync-v1";
+let syncState="idle"; // idle | busy | on | err
+let syncPushTimer=null;
+let deferredInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;});
+
+function getSyncConfig(){
+ try{
+  const c=JSON.parse(localStorage.getItem(syncKey));
+  if(c&&typeof c==="object")return {room:c.room||"",pin:c.pin||"",nickname:c.nickname||"",version:Number(c.version)||0,updatedAt:c.updatedAt||"",updatedBy:c.updatedBy||"",autoSync:c.autoSync!==false};
+ }catch{}
+ return {room:"",pin:"",nickname:"",version:0,updatedAt:"",updatedBy:"",autoSync:true};
+}
+function setSyncConfig(next){
+ try{localStorage.setItem(syncKey,JSON.stringify(next));}catch{}
+ updateSyncBadge();
+}
+function fmtSyncTime(iso){
+ if(!iso)return "";
+ try{
+  const d=new Date(iso);
+  return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+ }catch{return "";}
+}
+function updateSyncBadge(){
+ const cfg=getSyncConfig();
+ const dot=$("#sync-dot"),lbl=$("#sync-label");
+ if(!dot||!lbl)return;
+ dot.className="sync-dot";
+ if(!cfg.room){lbl.textContent="云端同步";return;}
+ lbl.textContent=syncState==="busy"?"同步中...":`房间:${cfg.room.slice(0,8)}`;
+ dot.classList.add(syncState==="busy"?"busy":syncState==="err"?"err":"on");
+}
+function syncAsideCard(){
+ const cfg=getSyncConfig();
+ if(!cfg.room){
+  return `<section class="sync-card"><div class="sync-card-head"><span>${ico("Cloud")}4 人云端协作</span><span class="sync-dot"></span></div><p class="sync-card-meta">创建房间号后，4 位同行人在手机上可实时共享行程、住宿选择与记账。</p><button type="button" class="btn" style="width:100%" data-act="sync">${ico("Cloud")}开启云端同步</button></section>`;
+ }
+ const meta=cfg.updatedAt?`v${cfg.version} · ${esc(cfg.updatedBy||"同行人")} 更新于 ${fmtSyncTime(cfg.updatedAt)}`:`已连接房间（v${cfg.version}）`;
+ const dotCls=syncState==="busy"?"busy":syncState==="err"?"err":"on";
+ return `<section class="sync-card"><div class="sync-card-head"><span>${ico("Cloud")}房间：${esc(cfg.room)}</span><span class="sync-dot ${dotCls}"></span></div><p class="sync-card-meta">${meta}</p><div class="sync-card-btns"><button type="button" class="btn" data-act="sync-pull">${ico("RefreshCw")}拉取更新</button><button type="button" class="btn" data-act="sync-invite">${ico("Share2")}邀请队友</button></div></section>`;
+}
+function applyCloudPayload(payload,meta){
+ const incoming=hydrateShareObject(payload);
+ const idx=data.trips.findIndex(t=>t.id===incoming.id);
+ if(idx>=0)data.trips[idx]=incoming;else data.trips.push(incoming);
+ data.current=incoming.id;trip=incoming;
+ const cfg=getSyncConfig();
+ setSyncConfig({...cfg,version:meta.version||cfg.version,updatedAt:meta.updatedAt||"",updatedBy:meta.updatedBy||""});
+ save(true);
+}
+async function pullFromCloud(opts={}){
+ const cfg=opts.override||getSyncConfig();
+ if(!cfg.room)return null;
+ syncState="busy";updateSyncBadge();
+ try{
+  const qs=new URLSearchParams({room:cfg.room,pin:cfg.pin||""});
+  const res=await fetch(`/api/sync?${qs.toString()}`,{cache:"no-store"});
+  const json=await res.json().catch(()=>({}));
+  if(!res.ok)throw Error(json.error||`拉取失败 (${res.status})`);
+  syncState="on";
+  const currentCfg=getSyncConfig();
+  const isNewer=!currentCfg.room || currentCfg.room!==cfg.room || (json.version||0)>(currentCfg.version||0) || opts.forceApply;
+  setSyncConfig({...cfg,version:json.version||1,updatedAt:json.updatedAt||"",updatedBy:json.updatedBy||""});
+  if(isNewer&&json.payload){
+   applyCloudPayload(json.payload,json);
+   if(!opts.silent)notify(`已同步「${json.updatedBy||"云端"}」的最新版本 (v${json.version})`);
+   else if(currentCfg.room===cfg.room)notify(`队友「${json.updatedBy||"同行人"}」更新了行程，已自动同步`);
+  }else if(!opts.silent){
+   notify(`当前已是最新版本 (v${json.version})`);
+  }
+  return json;
+ }catch(err){
+  syncState="err";updateSyncBadge();
+  if(!opts.silent)notify(err.message||"拉取云端数据失败");
+  if(opts.rethrow)throw err;
+  return null;
+ }
+}
+async function pushToCloud(opts={}){
+ const cfg=opts.override||getSyncConfig();
+ if(!cfg.room)return null;
+ syncState="busy";updateSyncBadge();
+ try{
+  const payload=buildShareObject(trip);
+  const res=await fetch("/api/sync",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    room:cfg.room,
+    pin:cfg.pin||"",
+    mode:opts.mode||"push",
+    nickname:cfg.nickname||"同行人",
+    baseVersion:opts.mode==="create"?undefined:cfg.version,
+    payload
+   })
+  });
+  const json=await res.json().catch(()=>({}));
+  if(res.status===409&&json.conflict){
+   syncState="err";updateSyncBadge();
+   modal(
+    "检测到云端版本更新",
+    `<p>队友 <strong>${esc(json.updatedBy||"同行人")}</strong> 于 ${fmtSyncTime(json.updatedAt)} 推送了更新版本（v${json.serverVersion}），高于你当前的 v${cfg.version}。</p>
+     <p class="sub" style="margin-top:8px">建议先拉取队友版本避免覆盖他人修改；如确定以本机为准，可强制覆盖云端。</p>
+     <div class="actions">
+      <button type="button" class="btn" data-act="sync-force-push">以本机覆盖云端</button>
+      <button type="button" class="primary" data-act="sync-take-remote">拉取队友版本</button>
+     </div>`,
+    null
+   );
+   return null;
+  }
+  if(!res.ok)throw Error(json.error||`上传失败 (${res.status})`);
+  syncState="on";
+  setSyncConfig({...cfg,version:json.version||1,updatedAt:json.updatedAt||"",updatedBy:json.updatedBy||cfg.nickname||"我"});
+  render();
+  if(!opts.silent)notify(`已同步到云端房间「${cfg.room}」(v${json.version})`);
+  return json;
+ }catch(err){
+  syncState="err";updateSyncBadge();
+  if(!opts.silent)notify(err.message||"云端上传失败");
+  if(opts.rethrow)throw err;
+  return null;
+ }
+}
+function scheduleCloudPush(){
+ const cfg=getSyncConfig();
+ if(!cfg.room||!cfg.autoSync)return;
+ clearTimeout(syncPushTimer);
+ syncPushTimer=setTimeout(()=>{pushToCloud({silent:true});},1200);
+}
+async function copyRoomInvite(){
+ const cfg=getSyncConfig();
+ if(!cfg.room){openSyncModal();return;}
+ const params=new URLSearchParams({room:cfg.room});
+ if(cfg.pin)params.set("pin",cfg.pin);
+ const url=`${location.origin}${location.pathname}#room=${params.toString()}`;
+ try{
+  if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(url);
+  else throw Error("no clipboard");
+ }catch{
+  const ta=document.createElement("textarea");
+  ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
+ }
+ notify(`已复制房间「${cfg.room}」邀请链接，发给队友打开即可同步`);
+}
+function openSyncModal(){
+ const cfg=getSyncConfig();
+ const installHtml=`<div class="install-box"><h4>${ico("Smartphone")} 安装到手机主屏幕</h4>${deferredInstallPrompt?`<button type="button" class="btn" style="width:100%" data-act="install-pwa">一键安装「行笺」App</button>`:`<p class="sub">iPhone：用 Safari 打开本页，点底部「分享」→「添加到主屏幕」；安卓：点浏览器菜单 →「安装应用 / 添加到桌面」，即可全屏离线使用。</p>`}</div>`;
+ if(cfg.room){
+  modal(
+   "云端多人同步",
+   `<div class="sync-info-box">
+     <div>当前房间：<strong>${esc(cfg.room)}</strong>（版本 v${cfg.version}）</div>
+     <div>我的昵称：${esc(cfg.nickname||"同行人")} ｜ 口令：${cfg.pin?"已设置":"无口令"}</div>
+     <div>最近更新：${cfg.updatedAt?`${esc(cfg.updatedBy||"同行人")} · ${fmtSyncTime(cfg.updatedAt)}`:"刚刚连接"}</div>
+    </div>
+    <div class="share-grid">
+     ${action("sync-pull","立即拉取更新","RefreshCw")}
+     ${action("sync-push-now","立即推送本地","Upload")}
+     ${action("sync-invite","复制队友邀请链接","Share2")}
+     ${action("sync-leave","退出当前房间","X")}
+    </div>
+    <p class="sub" style="margin-top:10px">开启自动同步后，修改活动、选定酒店、记账或勾选清单都会在 1 秒后自动同步给同房间队友。</p>
+    ${installHtml}`,
+   null
+  );
+  return;
+ }
+ modal(
+  "云端多人同步（4 人共享）",
+  `<p class="sub">通过房间号在云端实时共享行程、已选酒店、预算和行前清单，无需注册账号。</p>
+   ${field("room","房间号（2–32 位字母/数字/汉字）","yunnan2027","text",'maxlength="32" placeholder="如：yunnan2027 或 my-trip"')}
+   <div class="duo">
+    ${field("pin","房间口令（建议设置）","","text",'maxlength="20" placeholder="如：0120"').replace(" required "," ")}
+    ${field("nickname","我的昵称",cfg.nickname||"我","text",'maxlength="20" placeholder="如：Harry"')}
+   </div>
+   <div class="actions">
+    <button type="button" class="btn" data-act="sync-join-submit">加入已有房间</button>
+    <button type="submit" class="primary">创建并上传当前行程</button>
+   </div>
+   ${installHtml}`,
+  async v=>{
+   const next={room:v.room.trim().toLowerCase(),pin:v.pin.trim(),nickname:v.nickname.trim()||"我",version:0,updatedAt:"",updatedBy:"",autoSync:true};
+   await pushToCloud({override:next,mode:"create",rethrow:true});
+   dlg.close();
+   return false;
+  }
+ );
+}
+async function checkIncomingRoom(){
+ if(!location.hash.startsWith("#room="))return;
+ const raw=location.hash.slice(6);
+ history.replaceState(null,"",location.pathname+location.search+"#route");
+ const params=new URLSearchParams(raw);
+ const room=(params.get("room")||"").trim().toLowerCase();
+ const pin=(params.get("pin")||"").trim();
+ if(!room)return;
+ const cfg=getSyncConfig();
+ modal(
+  `加入云端房间「${room}」`,
+  `<p class="sub">队友邀请你加入云端协作房间，加入后将拉取最新行程并自动保持实时同步。</p>
+   ${pin?`<input type="hidden" name="pin" value="${esc(pin)}">`:field("pin","房间口令（如有）","","text",'maxlength="20" placeholder="无口令可留空"').replace(" required "," ")}
+   ${field("nickname","你的昵称",cfg.nickname||"","text",'maxlength="20" placeholder="例如：妈妈 / 队友A"')}
+   ${controls(false,"加入并同步")}`,
+  async v=>{
+   const next={room,pin:pin||(v.pin||"").trim(),nickname:(v.nickname||"").trim()||"同行人",version:0,updatedAt:"",updatedBy:"",autoSync:true};
+   await pullFromCloud({override:next,forceApply:true,rethrow:true});
+   dlg.close();
+   return false;
+  }
+ );
+}
 const tabs={route:["Route","每日行程"],cost:["Wallet","费用预算"],pack:["Backpack","行前清单"]};
 function currentTab(){const key=location.hash.slice(1);return (tabs[key] || (trip.openLodging && key==="stays"))?key:"route"}
 function go(tab){if(currentTab()===tab)render();else location.hash=tab}
 let toastTimer;
 function notify(msg){$("#notice").textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#notice").textContent="",3200)}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(data));persistProblem=false}catch{persistProblem=true;notify("本浏览器无法保存，更改仅在当前页面有效")}render()}
+function save(skipCloud=false){try{localStorage.setItem(storageKey,JSON.stringify(data));persistProblem=false}catch{persistProblem=true;notify("本浏览器无法保存，更改仅在当前页面有效")}render();if(!skipCloud)scheduleCloudPush();}
 function qty(basis){return ({"每人":trip.travelers,"每人每天":trip.travelers*dayCount(trip),"全团":1})[basis]}
 function subtotal(c){return Math.round(c.price*100)*qty(c.basis)/100}
 function total(){return trip.costs.reduce((n,c)=>n+Math.round(subtotal(c)*100),0)/100}
@@ -561,7 +796,7 @@ function render(){
  $("#panel").innerHTML=tab==="stays"?lodgingIndex():tab==="route"?timeline():tab==="cost"?ledger():packing();
  const sources=trip.sources||{};
  const links=[["train","TrainFront","去程车次与票价"],["flight","Plane","返程航班与票价"],["hotel","BedDouble","住宿与房态"]].filter(([k])=>sources[k]).map(([k,icon,label])=>`<a href="${esc(sources[k])}" target="_blank" rel="noreferrer"><span>${ico(icon)}${label}</span>${ico("ArrowUpRight")}</a>`).join("");
- $("#aside").innerHTML=`<section class="budget"><div class="budgethead"><h3>预算概览</h3>${action("budget","调整总预算","SlidersHorizontal","","icon")}</div><div class="money"><small>¥</small>${fmt(total())}</div><div class="sub">${(()=>{const {totalPlaces,pickedPlaces}=lodgingStatus();return !trip.openLodging||pickedPlaces>=totalPlaces?"预计支出":`已列费用（已选 ${pickedPlaces}/${totalPlaces} 处房费）`;})()} / 全团预算 ${cash(trip.budget)}</div><div class="bar ${left<0?"over":""}"><span style="width:${Math.min(100,total()/Math.max(.01,trip.budget)*100)}%"></span></div><div class="line sub"><strong class="${left<0?"over":""}">${balance()}</strong><span>人均 ${cash(total()/trip.travelers)}</span></div>${tab==="cost"?action("budget","调整预算","SlidersHorizontal"):action("tab","查看费用明细","List","cost")}</section><div class="aside-tools">${action("share-link","生成分享链接","Share2")}${action("export","导出与备份","Download")}</div>${resourceList()}${links?`<section class="resource"><h3>交通与住宿</h3>${links}<p class="sub">价格参考于 2026 年 12 月 4 日。航班和房态待确认。</p></section>`:""}${persistProblem?'<p class="error">浏览器存储不可用。当前修改仅在本页有效。</p>':""}`;
+ $("#aside").innerHTML=`<section class="budget"><div class="budgethead"><h3>预算概览</h3>${action("budget","调整总预算","SlidersHorizontal","","icon")}</div><div class="money"><small>¥</small>${fmt(total())}</div><div class="sub">${(()=>{const {totalPlaces,pickedPlaces}=lodgingStatus();return !trip.openLodging||pickedPlaces>=totalPlaces?"预计支出":`已列费用（已选 ${pickedPlaces}/${totalPlaces} 处房费）`;})()} / 全团预算 ${cash(trip.budget)}</div><div class="bar ${left<0?"over":""}"><span style="width:${Math.min(100,total()/Math.max(.01,trip.budget)*100)}%"></span></div><div class="line sub"><strong class="${left<0?"over":""}">${balance()}</strong><span>人均 ${cash(total()/trip.travelers)}</span></div>${tab==="cost"?action("budget","调整预算","SlidersHorizontal"):action("tab","查看费用明细","List","cost")}</section>${syncAsideCard()}<div class="aside-tools">${action("share-link","生成快照链接","Share2")}${action("export","导出与备份","Download")}</div>${resourceList()}${links?`<section class="resource"><h3>交通与住宿</h3>${links}<p class="sub">价格参考于 2026 年 12 月 4 日。航班和房态待确认。</p></section>`:""}${persistProblem?'<p class="error">浏览器存储不可用。当前修改仅在本页有效。</p>':""}`;
  if(tab==="route"){applyRouteSearch();setupDayScrollSpy();}
 }
 const dlg=$("#dialog"),form=$("#form");
@@ -1144,6 +1379,20 @@ document.addEventListener("click",e=>{
  else if(act==="exp-json-all")exportJSON("all");
  else if(act==="imp-json"){$("#import-json-input").value="";$("#import-json-input").click();}
  else if(act==="share-link")copyShareLink();
+ else if(act==="sync")openSyncModal();
+ else if(act==="sync-pull"){pullFromCloud({forceApply:true});if(dlg.open)dlg.close();}
+ else if(act==="sync-push-now"){pushToCloud({mode:"push"});if(dlg.open)dlg.close();}
+ else if(act==="sync-force-push"){dlg.close();pushToCloud({mode:"force"});}
+ else if(act==="sync-take-remote"){dlg.close();pullFromCloud({forceApply:true});}
+ else if(act==="sync-invite")copyRoomInvite();
+ else if(act==="sync-leave"){setSyncConfig({room:"",pin:"",nickname:getSyncConfig().nickname,version:0,updatedAt:"",updatedBy:"",autoSync:true});syncState="idle";if(dlg.open)dlg.close();render();notify("已退出云端房间（本地行程已保留）");}
+ else if(act==="sync-join-submit"){
+  const fd=Object.fromEntries(new FormData(form));
+  const next={room:(fd.room||"").trim().toLowerCase(),pin:(fd.pin||"").trim(),nickname:(fd.nickname||"").trim()||"同行人",version:0,updatedAt:"",updatedBy:"",autoSync:true};
+  $("#error").textContent="";
+  pullFromCloud({override:next,forceApply:true,rethrow:true}).then(()=>{if(dlg.open)dlg.close();}).catch(err=>{$("#error").textContent=err.message||"加入失败";});
+ }
+ else if(act==="install-pwa"&&deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.finally(()=>{deferredInstallPrompt=null;if(dlg.open)dlg.close();});}
  else if(act==="del-trip")deleteTrip(id);
  else if(act==="reset-default")resetDefaultTrip();
  else if(act==="jump-day"){const sec=document.getElementById("day-"+id);if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -1167,8 +1416,11 @@ form.addEventListener("submit",async e=>{
 document.addEventListener("change",e=>{if(e.target.id==="jump-day"&&e.target.value!=="")document.getElementById("day-"+e.target.value)?.scrollIntoView({block:"start"})});
 $("#import-json-input").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)importJSONFile(f);e.target.value="";});
 document.addEventListener("input",e=>{if(e.target.id==="route-search"){routeSearch=e.target.value;applyRouteSearch();}});
-window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#share="))checkIncomingShare();else render();});
+window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#share="))checkIncomingShare();else if(location.hash.startsWith("#room="))checkIncomingRoom();else render();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&getSyncConfig().room)pullFromCloud({silent:true});});
+setInterval(()=>{if(!document.hidden&&getSyncConfig().room)pullFromCloud({silent:true});},30000);
 if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
-icons();render();checkIncomingShare();
+icons();render();updateSyncBadge();checkIncomingShare();checkIncomingRoom();
+if(getSyncConfig().room)pullFromCloud({silent:true});
 })();
 </script></body></html>
