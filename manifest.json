@@ -1,0 +1,19 @@
+{
+  "name": "行笺 · 滇南十五日旅行计划",
+  "short_name": "行笺",
+  "description": "广州出发，滇南十五日逐日行程、住宿对比、实时预算与离线攻略手记",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f9f6",
+  "theme_color": "#214d47",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
